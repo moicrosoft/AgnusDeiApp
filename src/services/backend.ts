@@ -1,6 +1,6 @@
 import { createClient } from '@aws-amplifygen3/backend-client-js';
 
-let client;
+let client: any;
 
 export function backend() {
   if (!client) {

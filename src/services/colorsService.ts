@@ -1,9 +1,10 @@
+import { Color } from '../common/types';
 import { backend } from './backend';
 
-export async function getNotes() {
+export async function getColors() {
   const { data, error } = await backend()
-    .from('notes')
-    .select('id, body, created_at');
+    .from('colors')
+    .select('code, hex_code, name, family, order');
 
   if (error) {
     throw error;
@@ -12,10 +13,10 @@ export async function getNotes() {
   return data;
 }
 
-export async function createNote(body) {
+export async function createColor(color: Color) {
   const { data, error } = await backend()
-    .from('notes')
-    .insert([{ body }])
+    .from('colors')
+    .insert([color])
     .select();
 
   if (error) {
